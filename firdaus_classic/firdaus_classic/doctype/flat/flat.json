@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "Format:FL-{flat_no}",
+ "creation": "2026-04-02 16:06:10.019451",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "flat_no",
+  "flat_type",
+  "column_break_ampr",
+  "is_rented",
+  "tenant_name",
+  "section_break_cdup",
+  "flat_owner",
+  "phone_no",
+  "column_break_tbls",
+  "full_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "flat_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Flat No",
+   "options": "Flat Owner",
+   "reqd": 1
+  },
+  {
+   "fieldname": "flat_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Flat type",
+   "options": "1 BHK\n2 BHK",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval: doc.is_rented == 1",
+   "fieldname": "tenant_name",
+   "fieldtype": "Data",
+   "label": "Tenant Name",
+   "mandatory_depends_on": "eval: doc.is_rented == 1"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_rented",
+   "fieldtype": "Check",
+   "label": "Is rented ?"
+  },
+  {
+   "fieldname": "flat_owner",
+   "fieldtype": "Link",
+   "label": "Flat Owner",
+   "options": "Flat Owner"
+  },
+  {
+   "fieldname": "section_break_cdup",
+   "fieldtype": "Section Break",
+   "label": "Owner Details"
+  },
+  {
+   "fetch_from": "flat_owner.full_name",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name"
+  },
+  {
+   "fetch_from": "flat_owner.phone_number",
+   "fieldname": "phone_no",
+   "fieldtype": "Data",
+   "label": "Phone No"
+  },
+  {
+   "fieldname": "column_break_ampr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_tbls",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-20 15:53:31.680558",
+ "modified_by": "Administrator",
+ "module": "Firdaus Classic",
+ "name": "Flat",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "flat_no"
+}

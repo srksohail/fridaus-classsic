@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:Bill-{###}-{flat_no}",
+ "creation": "2026-04-09 12:41:15.734089",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "flat_no",
+  "month",
+  "monthly_maintenace",
+  "pyment_mode",
+  "transaction_id",
+  "column_break_axdx",
+  "flat_owner_name",
+  "year",
+  "date_of_pyment",
+  "cheque_number",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Month",
+   "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+   "reqd": 1
+  },
+  {
+   "default": "2026",
+   "fieldname": "year",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Year",
+   "options": "2022\n2023\n2024\n2025\n2026\n2027\n2028\n2029\n2030",
+   "reqd": 1
+  },
+  {
+   "fieldname": "flat_no",
+   "fieldtype": "Link",
+   "label": "Flat No",
+   "options": "Flat",
+   "reqd": 1
+  },
+  {
+   "fieldname": "monthly_maintenace",
+   "fieldtype": "Currency",
+   "label": "Monthly Maintenace",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "flat_no.full_name",
+   "fieldname": "flat_owner_name",
+   "fieldtype": "Data",
+   "label": "Flat Owner Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_axdx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pyment_mode",
+   "fieldtype": "Select",
+   "label": "Pyment Mode",
+   "options": "\nOnline\nCash\nCheque"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_of_pyment",
+   "fieldtype": "Date",
+   "label": "Date of pyment"
+  },
+  {
+   "depends_on": "eval: doc.pyment_mode == \"Online\"",
+   "fieldname": "transaction_id",
+   "fieldtype": "Data",
+   "label": "Transaction Id"
+  },
+  {
+   "depends_on": "eval:doc.pyment_mode == \"Cheque\"",
+   "fieldname": "cheque_number",
+   "fieldtype": "Data",
+   "label": "Cheque Number"
+  },
+  {
+   "default": "Unpaid",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPaid\nUnpaid"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-22 12:22:41.175648",
+ "modified_by": "Administrator",
+ "module": "Firdaus Classic",
+ "name": "Maintenace",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
